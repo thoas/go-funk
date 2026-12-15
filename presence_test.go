@@ -137,6 +137,11 @@ func TestIndexOf(t *testing.T) {
 
 	is.Equal(IndexOf(results, f), 0)
 	is.Equal(IndexOf(results, b), -1)
+
+	values := [...]string{"foo", "bar", "bar"}
+	is.Equal(1, IndexOf(values, "bar"))
+	is.Equal(1, IndexOf(values, func(value string) bool { return value == "bar" }))
+	is.Equal(-1, IndexOf(values, "baz"))
 }
 
 func TestLastIndexOf(t *testing.T) {
@@ -148,6 +153,11 @@ func TestLastIndexOf(t *testing.T) {
 	}), 2)
 	is.Equal(LastIndexOf([]int{1, 2, 2, 3}, 2), 2)
 	is.Equal(LastIndexOf([]int{1, 2, 2, 3}, 4), -1)
+
+	values := [...]string{"foo", "bar", "bar"}
+	is.Equal(2, LastIndexOf(values, "bar"))
+	is.Equal(2, LastIndexOf(values, func(value string) bool { return value == "bar" }))
+	is.Equal(-1, LastIndexOf(values, "baz"))
 }
 
 func TestFilter(t *testing.T) {

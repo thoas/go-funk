@@ -117,7 +117,7 @@ func IndexOf(in interface{}, elem interface{}) int {
 		return strings.Index(inValue.String(), elemValue.String())
 	}
 
-	if inType.Kind() == reflect.Slice {
+	if inType.Kind() == reflect.Slice || inType.Kind() == reflect.Array {
 		equalTo := equal(elem)
 		for i := 0; i < inValue.Len(); i++ {
 			if equalTo(reflect.Value{}, inValue.Index(i)) {
@@ -142,7 +142,7 @@ func LastIndexOf(in interface{}, elem interface{}) int {
 		return strings.LastIndex(inValue.String(), elemValue.String())
 	}
 
-	if inType.Kind() == reflect.Slice {
+	if inType.Kind() == reflect.Slice || inType.Kind() == reflect.Array {
 		length := inValue.Len()
 
 		equalTo := equal(elem)
