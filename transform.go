@@ -317,10 +317,17 @@ func flattenRecursive(value reflect.Value, result reflect.Value) reflect.Value {
 
 	for i := 0; i < length; i++ {
 		item := value.Index(i)
-		kind := item.Kind()
 
-		if kind == reflect.Slice || kind == reflect.Array {
-			result = flattenRecursive(item, result)
+		// Elements of a []interface{} (e.g. decoded JSON) hold nested
+		// slices behind an interface value; unwrap it so they are
+		// flattened like statically typed nested slices.
+		unwrapped := item
+		for unwrapped.Kind() == reflect.Interface && !unwrapped.IsNil() {
+			unwrapped = unwrapped.Elem()
+		}
+
+		if unwrapped.Kind() == reflect.Slice || unwrapped.Kind() == reflect.Array {
+			result = flattenRecursive(unwrapped, result)
 		} else {
 			result = reflect.Append(result, item)
 		}
