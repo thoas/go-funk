@@ -217,6 +217,17 @@ func TestFlattenDeep(t *testing.T) {
 	is := assert.New(t)
 
 	is.Equal(FlattenDeep([][][]int{{{1, 2}}, {{3, 4}}}), []int{1, 2, 3, 4})
+
+	// Nested slices held in interface{} elements (e.g. decoded JSON)
+	// must be flattened too, not returned as-is.
+	is.Equal(
+		FlattenDeep([]interface{}{1, []interface{}{2, []int{3}}, "x"}),
+		[]interface{}{1, 2, 3, "x"},
+	)
+	is.Equal(
+		FlattenDeep([]interface{}{[]interface{}{[]interface{}{1}}, nil}),
+		[]interface{}{1, nil},
+	)
 }
 
 func TestShuffle(t *testing.T) {
