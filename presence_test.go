@@ -1,6 +1,7 @@
 package funk
 
 import (
+	"fmt"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -185,4 +186,13 @@ func TestFindKey(t *testing.T) {
 	})
 	is.Equal(r1, 2)
 	is.Equal(k1, 1)
+}
+
+func ExampleFindKey() {
+	m := map[string]string{"one": "1", "two": "2"}
+	key, value := FindKey(m, func(v string) bool {
+		return v == "2"
+	})
+	fmt.Println(key, value)
+	// Output: two 2
 }
