@@ -311,13 +311,27 @@ Reduces an iteratee based on an accumulator function or operation rune for numbe
 funk.Find
 .........
 
-Finds an element in a slice based on a predicate.
+Finds a matching value in a slice, array or map based on a predicate that takes
+the value and returns a bool.
 
 .. code-block:: go
 
     r := funk.Find([]int{1, 2, 3, 4}, func(x int) bool {
         return x%2 == 0
     }) // 2
+
+For a map, use ``FindKey`` if you also need the matching key. The predicate
+still receives the map value:
+
+.. code-block:: go
+
+    m := map[string]string{"one": "1", "two": "2"}
+    key, value := funk.FindKey(m, func(v string) bool {
+        return v == "2"
+    }) // "two", "2"
+
+``Find`` returns nil if no match is found, while ``FindKey`` returns two nils.
+For maps with multiple matches, the iteration order is unspecified.
 
 see also, typesafe implementations: FindInt_, FindInt64_, FindFloat32_, FindFloat64_, FindString_
 

@@ -48,15 +48,18 @@ func Filter(arr interface{}, predicate interface{}) interface{} {
 	return resultSlice.Interface()
 }
 
-// Find iterates over elements of collection, returning the first
-// element predicate returns truthy for.
+// Find returns the value of the first element that matches predicate, or nil
+// if none match. For maps, the predicate receives the value and the iteration
+// order is unspecified. Use FindKey to retrieve the matching key as well.
 func Find(arr interface{}, predicate interface{}) interface{} {
 	_, val := FindKey(arr, predicate)
 	return val
 }
 
-// Find iterates over elements of collection, returning the first
-// element of an array and random of a map which predicate returns truthy for.
+// FindKey returns the index and value of the first matching array or slice
+// element, or the key and value of a matching map entry. The predicate takes
+// the value and returns a bool. Map iteration order is unspecified.
+// If none match, FindKey returns (nil, nil).
 func FindKey(arr interface{}, predicate interface{}) (matchKey, matchEle interface{}) {
 	if !IsIteratee(arr) {
 		panic("First parameter must be an iteratee")
